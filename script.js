@@ -144,7 +144,8 @@ function setupPhotos() {
   const childhoodStamp = [CONFIG.childhoodYear, CONFIG.childhoodStampSuffix].filter(Boolean).join(" ");
   $("childhood").append(makePhoto(CONFIG.childhoodPhoto, childhoodStamp));
   CONFIG.nowPhotos.forEach((path, index) => {
-    const print = makePhoto(path, CONFIG.nowStamps[index]);
+    const stamp = CONFIG.nowStamp ?? CONFIG.nowStamps?.[index];
+    const print = makePhoto(path, stamp);
     print.style.setProperty("--tilt", `${[-2, 1.5, -1][index % 3]}deg`);
     print.style.setProperty("--delay", `${index * 150}ms`);
     $("film-strip").append(print);

@@ -10,7 +10,7 @@ const CONFIG = {
   childhoodAlt: "{toName} smiling in a garden as a child",
   quote: "Look at this cutie… guess who gets to date him now?",
   nowPhotos: ["images/now-1.jpg", "images/now-2.jpg", "images/now-3.jpg"],
-  nowStamps: ["'26 03 28", "'26 07 12", "'26 11 21"],
+  nowStamp: "'26 11 21",
   nowAlts: ["{toName} laughing in a garden", "{toName} holding a mug in a café", "{toName} by the riverside"],
   date: {
     title: "Our Date",
