@@ -13,6 +13,55 @@ const names = { toName: CONFIG.toName, fromName: CONFIG.fromName };
 const fill = (template, values = {}) =>
   template.replace(/\{(\w+)\}/g, (token, key) => ({ ...names, ...values })[key] ?? token);
 
+const paperCopy = value => value.replace(/[#*\d]\uFE0F?\u20E3|[\p{Extended_Pictographic}\p{Regional_Indicator}][\uFE0E\uFE0F\p{Emoji_Modifier}]*/gu, "")
+  .replace(/\u200D/g, "").trim();
+
+function doodle(name, className = "doodle") {
+  const icon = svgElement("svg", { class: className, viewBox: "0 0 40 40", "aria-hidden": "true" });
+  icon.append(svgElement("use", { href: `#doodle-${name}` }));
+  return icon;
+}
+
+function paintText(element, text, decoration) {
+  const plain = paperCopy(text);
+  element.textContent = plain;
+  if (element.classList.contains("crayon-heading")) element.dataset.crayon = plain;
+  else if (decoration || /\u{1F49A}/u.test(text)) {
+    element.append(doodle(decoration || "heart", "doodle inline-doodle"));
+  }
+}
+
+function updatePosterMarks() {
+  const dateParts = date.dateTimeISO.match(/^\d{2}(\d{2})-(\d{2})-(\d{2})/);
+  const stamp = dateParts ? `${dateParts[3]}-${dateParts[2]}-${dateParts[1]}` : "";
+  const initials = (CONFIG.fromName.match(/[\p{L}\p{N}]+/gu) ?? [])
+    .map(word => Array.from(word)[0]).join(".");
+  document.querySelectorAll(".poster-mark").forEach(mark => {
+    mark.querySelector("span").textContent = stamp;
+    mark.querySelector("em").textContent = initials ? `${initials}.` : "";
+  });
+}
+
+function setupPaperDetails() {
+  scenes.forEach(scene => {
+    const mark = document.createElement("div");
+    mark.className = "poster-mark handwriting";
+    mark.setAttribute("aria-hidden", "true");
+    mark.append(document.createElement("span"), document.createElement("em"), doodle("squiggle"));
+    scene.append(mark);
+  });
+  const toast = $("toast");
+  let time;
+  toast.addEventListener("click", () => {
+    clearTimeout(time);
+    toast.classList.remove("is-clinking");
+    requestAnimationFrame(() => {
+      toast.classList.add("is-clinking");
+      time = setTimeout(() => toast.classList.remove("is-clinking"), 620);
+    });
+  });
+}
+
 function selectLanguage(selected) {
   language = selected;
   translation = CONFIG.translations?.[language] ?? {};
@@ -55,7 +104,7 @@ function sharePreviewTags(pageUrl = share.url) {
 function applyCopy() {
   document.documentElement.lang = copy.language;
   document.querySelectorAll("[data-copy]").forEach(element => {
-    element.textContent = fill(copy[element.dataset.copy]);
+    paintText(element, fill(copy[element.dataset.copy]));
   });
   const details = shareDetails(share.url || document.URL);
   document.title = details["og:title"];
@@ -68,15 +117,17 @@ function applyCopy() {
   });
   const medalText = translation.medalText ?? CONFIG.medalText;
   $("medal").setAttribute("aria-label", fill(copy.medalAction, { medalText }));
-  $("medal-text").textContent = medalText;
+  paintText($("medal-text"), medalText);
   clearTimeout(typingTimer);
-  $("quote-screen").textContent = $("quote-visual").textContent = translation.quote ?? CONFIG.quote;
-  $("date-heading").textContent = date.title;
-  $("place").textContent = date.location;
-  $("dress-code").textContent = date.dressCode;
+  $("quote-screen").textContent = $("quote-visual").textContent = paperCopy(translation.quote ?? CONFIG.quote);
+  paintText($("date-heading"), date.title);
+  paintText($("place"), date.location);
+  paintText($("dress-code"), date.dressCode);
   $("maps").href = date.mapLink;
-  $("dessert-heading").textContent = translation.wheel?.title ?? CONFIG.wheel.title;
-  $("ending-message").textContent = fill(translation.endingMessage ?? CONFIG.endingMessage);
+  paintText($("dessert-heading"), translation.wheel?.title ?? CONFIG.wheel.title);
+  paintText($("ending-message"), fill(translation.endingMessage ?? CONFIG.endingMessage));
+  $("toast").setAttribute("aria-label", copy.toast);
+  updatePosterMarks();
 
   const alts = [translation.childhoodAlt ?? CONFIG.childhoodAlt,
     ...CONFIG.nowPhotos.map((_, index) => translation.nowAlts?.[index] ?? CONFIG.nowAlts[index])];
@@ -146,7 +197,8 @@ function setupPhotos() {
   CONFIG.nowPhotos.forEach((path, index) => {
     const stamp = CONFIG.nowStamp ?? CONFIG.nowStamps?.[index];
     const print = makePhoto(path, stamp);
-    print.style.setProperty("--tilt", `${[-2, 1.5, -1][index % 3]}deg`);
+    print.style.setProperty("--tilt", `${[-7, 5, -4][index % 3]}deg`);
+    print.style.setProperty("--offset", `${[-14, 13, -10][index % 3]}px`);
     print.style.setProperty("--delay", `${index * 150}ms`);
     $("film-strip").append(print);
   });
@@ -156,7 +208,7 @@ let typingTimer;
 function typeQuote() {
   clearTimeout(typingTimer);
   const output = $("quote-visual");
-  const quote = translation.quote ?? CONFIG.quote;
+  const quote = paperCopy(translation.quote ?? CONFIG.quote);
   if (reducedMotion.matches || !quote) {
     output.textContent = quote;
     return;
@@ -179,9 +231,8 @@ $("medal").addEventListener("click", () => {
   medal.classList.add("is-spinning");
   setTimeout(() => medal.classList.remove("is-spinning"), 810);
   for (let index = 0; index < 15; index++) {
-    const confetti = document.createElement("i");
-    confetti.className = "gold-piece";
-    confetti.setAttribute("aria-hidden", "true");
+    const icon = ["heart", "star", "squiggle", "sparkle"][index % 4];
+    const confetti = doodle(icon, "doodle medal-piece");
     const angle = index * Math.PI * 2 / 15;
     const distance = 39 + Math.random() * 47;
     confetti.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
@@ -196,15 +247,12 @@ function dropHearts() {
   hearts.replaceChildren();
   if (reducedMotion.matches) return;
   for (let index = 0; index < 25; index++) {
-    const heart = document.createElement("span");
-    heart.className = "heart";
-    heart.textContent = "♥";
+    const heart = doodle(index % 2 ? "heart" : "star", "doodle heart");
     heart.style.setProperty("--left", `${Math.random() * 98}%`);
     heart.style.setProperty("--size", `${.43 + Math.random() * .66}rem`);
     heart.style.setProperty("--duration", `${3.4 + Math.random() * 2.5}s`);
     heart.style.setProperty("--delay", `${Math.random() * 2.4}s`);
     heart.style.setProperty("--drift", `${Math.random() * 80 - 40}px`);
-    heart.style.setProperty("--heart-color", index % 2 ? "#f3ebdd" : "#91ac8e");
     hearts.append(heart);
   }
 }
@@ -255,7 +303,7 @@ function setupNavigation() {
   });
   reducedMotion.addEventListener("change", () => {
     clearTimeout(typingTimer);
-    $("quote-visual").textContent = translation.quote ?? CONFIG.quote;
+    $("quote-visual").textContent = paperCopy(translation.quote ?? CONFIG.quote);
     $("hearts").replaceChildren();
   });
   updateProgress();
@@ -291,7 +339,7 @@ function setupDate() {
     const seconds = Math.ceil((start.getTime() - Date.now()) / 1000);
     if (!valid || seconds <= 0) {
       field.hidden = true;
-      arrived.textContent = valid ? copy.dateArrived : copy.dateUnavailable;
+      paintText(arrived, valid ? copy.dateArrived : copy.dateUnavailable);
       arrived.hidden = false;
       clearInterval(timer);
       return false;
@@ -333,10 +381,10 @@ function setupDate() {
 
   return () => {
     unitLabels.forEach((label, index) => { label.data = copy.countdownUnits[index]; });
-    if (!arrived.hidden) arrived.textContent = valid ? copy.dateArrived : copy.dateUnavailable;
+    if (!arrived.hidden) paintText(arrived, valid ? copy.dateArrived : copy.dateUnavailable);
     stops.forEach(({ title, note }, index) => {
-      title.data = date.timeline[index].title;
-      note.textContent = date.timeline[index].note;
+      title.data = paperCopy(date.timeline[index].title);
+      paintText(note, date.timeline[index].note);
     });
     $("route-replay").setAttribute("aria-label", copy.routeReplay);
     $("route-replay").title = copy.routeReplay;
@@ -606,6 +654,10 @@ const wheelTrigger = $("wheel-trigger");
 const spinButton = $("spin");
 const resultCard = $("result");
 const finality = $("finality");
+const dessertArt = {
+  "\u{1F366}": "cone", "\u{1F370}": "cake", "\u{1F9CB}": "tea",
+  "\u{1F9C7}": "waffle", "\u{1F95E}": "crepe", "\u2728": "churros"
+};
 let spins = 0;
 let winner = -1;
 let rotation = 0;
@@ -623,28 +675,35 @@ function setupWheel() {
     const angle = degrees * Math.PI / 180;
     return `${160 + Math.cos(angle) * 160},${160 + Math.sin(angle) * 160}`;
   };
-  const colors = [["#31594a", "#fff3dc"], ["#eedec1", "#1e3a2f"], ["#dc935f", "#252619"]];
+  const colors = ["var(--blue)", "var(--yellow)", "var(--pink)"];
   options.forEach((_, index) => {
     const angle = -90 + index * sector;
-    const [background, foreground] = colors[index % colors.length];
-    wheel.append(svgElement("path", {
-      d: `M160,160 L${point(angle - sector / 2)} A160,160 0 0 1 ${point(angle + sector / 2)} Z`,
-      fill: background, stroke: "#234136", "stroke-width": 1.3
-    }));
+    const d = `M160,160 L${point(angle - sector / 2)} A160,160 0 0 1 ${point(angle + sector / 2)} Z`;
+    wheel.append(svgElement("path", { d, fill: colors[index % colors.length], transform: "translate(3 3)" }));
+    wheel.append(svgElement("path", { d, fill: "url(#wheel-grain)" }));
     const item = document.createElement("li");
     $("wheel-options").append(item);
   });
 
   options.forEach((_, index) => {
     const angle = -90 + index * sector;
+    wheel.append(svgElement("path", {
+      d: `M160,160 L${point(angle - sector / 2)}`, class: "wheel-seam"
+    }));
+  });
+
+  options.forEach((_, index) => {
+    const angle = -90 + index * sector;
     const flipped = angle > 90 && angle < 270;
-    const group = svgElement("g", { transform: `rotate(${angle} 160 160) translate(253 160)` });
+    const group = svgElement("g", { transform: `rotate(${angle} 160 160) translate(264 160)` });
     const label = svgElement("text", {
       class: "wheel-label", "text-anchor": "middle",
-      "dominant-baseline": "central", "font-size": 15, fill: colors[index % colors.length][1],
+      "dominant-baseline": "central",
       transform: flipped ? "rotate(180)" : "rotate(0)"
     });
-    group.append(label);
+    const icon = doodle(dessertArt[CONFIG.wheel.emojis?.[index]] ?? "star");
+    Object.entries({ x: -69, y: -10, width: 20, height: 20 }).forEach(([key, value]) => icon.setAttribute(key, value));
+    group.append(icon, label);
     wheel.append(group);
   });
   spinButton.addEventListener("click", spin);
@@ -659,10 +718,10 @@ function dessertLabel(option) {
 function refreshWheelCopy() {
   const items = $("wheel-options").children;
   wheel.querySelectorAll(".wheel-label").forEach((label, index) => {
-    items[index].textContent = label.textContent = dessertLabel(options[index]);
+    items[index].textContent = label.textContent = paperCopy(dessertLabel(options[index]));
     label.removeAttribute("textLength");
-    if (label.getComputedTextLength() > 103) {
-      label.setAttribute("textLength", 103);
+    if (label.getComputedTextLength() > 91) {
+      label.setAttribute("textLength", 91);
       label.setAttribute("lengthAdjust", "spacingAndGlyphs");
     }
   });
@@ -683,7 +742,7 @@ function refreshWheelResult() {
   const messages = (translation.wheel ? translation.wheel.messages : CONFIG.wheel.messages) ?? {};
   const message = Object.hasOwn(messages, option) ? messages[option] : copy.result;
   const emoji = CONFIG.wheel.emojis?.[winner];
-  resultCard.textContent = fill(message, { dessert: dessertLabel(option) }) + (emoji ? ` ${emoji}` : "");
+  paintText(resultCard, fill(message, { dessert: dessertLabel(option) }), dessertArt[emoji] ?? (emoji ? "star" : undefined));
 }
 
 async function spin() {
@@ -778,6 +837,7 @@ function setupMusic() {
 }
 
 selectLanguage(CONFIG.defaultLanguage ?? "en");
+setupPaperDetails();
 setupPhotos();
 const refreshDateCopy = setupDate();
 setupWheel();

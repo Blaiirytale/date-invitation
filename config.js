@@ -45,7 +45,7 @@ const CONFIG = {
     title: "A little invitation for {toName}",
     description: "A few favorite photos, a little surprise, and a date with {fromName}.",
     image: "images/og.jpg",
-    imageAlt: "A childhood photo framed in cream on a dark green background",
+    imageAlt: "A taped childhood photo on a crayon invitation with blue and yellow stripes",
     url: "https://blaiirytale.github.io/date-invitation/"
   },
   copy: {
@@ -56,6 +56,7 @@ const CONFIG = {
     exhibit: "exhibit A:",
     coverNext: "Tap to see who he grew into →",
     nowTitle: "Then to now",
+    collageAside: "still cute!",
     nowCaption: "and now he's mine.",
     nowNext: "Okay, here's the plan →",
     scheduleLabel: "THE ITINERARY",
@@ -78,6 +79,7 @@ const CONFIG = {
     final: "See you for dessert 💚",
     endingNext: "Open the last note →",
     endingLabel: "A LITTLE LOVE NOTE",
+    toast: "Clink the glasses",
     signature: "Love, {fromName}",
     replay: "Replay",
     progress: "Invitation sections",
@@ -125,7 +127,7 @@ const CONFIG = {
       share: {
         title: "給 {toName} 的小小邀請",
         description: "幾張我喜歡的照片、一個小驚喜，還有一場跟 {fromName} 的約會。",
-        imageAlt: "深綠底上用奶油色相框裝裱的童年照片"
+        imageAlt: "藍黃條紋蠟筆邀請卡上貼著一張童年照片"
       },
       copy: {
         language: "zh-Hant",
@@ -135,6 +137,7 @@ const CONFIG = {
         exhibit: "先給你看這張：",
         coverNext: "看看他長大後的樣子 →",
         nowTitle: "從小時候到現在",
+        collageAside: "一樣可愛！",
         nowCaption: "現在輪到我牽他的手啦。",
         nowNext: "來看看約會計畫 →",
         scheduleLabel: "約會行程",
@@ -157,6 +160,7 @@ const CONFIG = {
         final: "甜點時間見 💚",
         endingNext: "打開最後一封信 →",
         endingLabel: "一張情書小紙條",
+        toast: "乾杯",
         signature: "愛你的 {fromName}",
         replay: "再看一次",
         progress: "邀請函章節",
