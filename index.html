@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132820">
+  <!-- Share preview start -->
+  <title>A little invitation for Han</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A little invitation for Han">
+  <meta property="og:description" content="A few favorite photos, a little surprise, and a date with Rina.">
+  <meta property="og:image" content="https://blaiirytale.github.io/date-invitation/images/og.jpg">
+  <meta property="og:image:alt" content="A childhood photo framed in cream on a dark green background">
+  <meta property="og:url" content="https://blaiirytale.github.io/date-invitation/">
+  <!-- Share preview end -->
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="invitation">
+    <header class="masthead">
+      <div class="masthead-label">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        <span data-copy="masthead"></span>
+      </div>
+      <nav id="progress"></nav>
+      <div class="header-controls">
+        <button type="button" id="language" class="language" hidden></button>
+        <button type="button" id="music" class="music" hidden aria-pressed="false"><span aria-hidden="true">♫</span></button>
+      </div>
+    </header>
+
+    <main class="story" id="story">
+      <section id="cover" class="scene cover" aria-labelledby="cover-heading">
+        <div class="scene-body">
+          <h1 id="cover-heading" tabindex="-1"><span data-copy="coverTitle"></span><em data-copy="coverRecipient"></em></h1>
+          <div class="cover-art">
+            <p class="exhibit handwriting" data-copy="exhibit"></p>
+            <div id="childhood"></div>
+            <svg class="cover-spark" viewBox="0 0 53 73" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M28 4q0 21 16 23-16 2-16 23 0-21-16-23Q28 25 28 4ZM9 38q0 10 8 12-8 1-8 12 0-11-8-12 8-2 8-12Z"/><path d="M42 55v12m-6-6h12"/></svg>
+            <button class="medal" id="medal" type="button">
+              <span class="medal-art" aria-hidden="true">
+                <span class="ribbon"></span>
+                <span class="medal-face">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="43" fill="none" stroke="#b47b55" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1 3"/>
+                    <path d="M50 33s-11-6-11-12c0-6 8-8 11-3 3-5 11-3 11 3 0 6-11 12-11 12Z" fill="#b95750"/>
+                    <path d="M29 29v10m-5-5h10m37-5v10m-5-5h10M44 77h12" fill="none" stroke="#8c5e39" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="36" cy="75" r="1.2" fill="#b95750"/><circle cx="64" cy="75" r="1.2" fill="#b95750"/>
+                  </svg>
+                  <span id="medal-text"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <blockquote class="quote handwriting"><span id="quote-screen"></span><span id="quote-visual" aria-hidden="true"></span></blockquote>
+          <button class="button primary" type="button" data-go="now" data-copy="coverNext"></button>
+        </div>
+      </section>
+
+      <section id="now" class="scene now" aria-labelledby="now-heading">
+        <div class="scene-body">
+          <h2 id="now-heading" tabindex="-1" data-copy="nowTitle"></h2>
+          <div class="film-strip" id="film-strip"></div>
+          <p class="handwriting now-caption" data-copy="nowCaption"></p>
+          <button class="button primary" type="button" data-go="date" data-copy="nowNext"></button>
+        </div>
+      </section>
+
+      <section id="date" class="scene date" aria-labelledby="date-heading">
+        <div class="scene-body">
+          <div class="ticket">
+            <p class="eyebrow" data-copy="scheduleLabel"></p>
+            <h2 id="date-heading" tabindex="-1"></h2>
+            <time class="ticket-date" id="ticket-date"></time>
+          </div>
+          <div class="countdown">
+            <p class="eyebrow" data-copy="countdownLabel"></p>
+            <div class="clock" id="clock" role="timer" aria-live="off"></div>
+            <p class="handwriting arrived" id="arrived" role="status" hidden></p>
+          </div>
+          <div class="timeline-route" id="timeline-route">
+            <svg class="route-art" id="route-art" aria-hidden="true">
+              <path class="route-line" id="route-line"/>
+              <g id="route-car" class="route-car">
+                <rect class="car-handle" x="-36" y="-22" width="34" height="44" fill="transparent"/>
+                <g class="car-bounce" transform="translate(-16 0)">
+                  <g class="car-puffs" fill="#eee3c8">
+                    <circle cx="-12" cy="1" r="2"/>
+                    <circle cx="-12" cy="1" r="1.4"/>
+                  </g>
+                  <path d="M-12 2v-4q0-1 2-2l3-1 3-5q1-2 4-2h4q2 0 3 2l3 5 3 1q2 1 2 3v3q0 2-2 2h-23q-2 0-2-2Z" fill="#f5e7bd" stroke="#77562e" stroke-width="1.1"/>
+                  <path d="m-5-5 3-4h2v4Zm7 0v-4h2l3 4Z" fill="#527368"/>
+                  <rect x="11" y="-3.5" width="3.5" height="2.5" rx="1.25" fill="#eab554"/>
+                  <rect x="-11" y="-2.5" width="2" height="2.5" rx="1" fill="#bb7266"/>
+                  <g class="car-wheel"><circle cx="-6" cy="4" r="3.4" fill="#18312a"/><path d="M-7.6 4h3.2m-1.6-1.6v3.2" stroke="#d7b775" stroke-width=".8"/></g>
+                  <g class="car-wheel"><circle cx="9" cy="4" r="3.4" fill="#18312a"/><path d="M7.4 4h3.2M9 2.4v3.2" stroke="#d7b775" stroke-width=".8"/></g>
+                </g>
+              </g>
+            </svg>
+            <ol class="timeline" id="timeline"></ol>
+            <button type="button" class="route-replay" id="route-replay" hidden>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a8.7 8.7 0 1 1 1.3 7.4M3.5 4.5V10H9"/></svg>
+            </button>
+          </div>
+          <div class="location">
+            <div>
+              <p class="eyebrow" data-copy="location"></p>
+              <p class="place" id="place"></p>
+              <p class="dress"><span data-copy="dressCode"></span><span id="dress-code" class="handwriting"></span></p>
+            </div>
+            <a id="maps" class="button outline small" target="_blank" rel="noopener noreferrer" data-copy="maps"></a>
+          </div>
+          <div class="date-actions">
+            <button class="button outline" id="calendar" type="button" data-copy="calendar"></button>
+            <button class="button primary" type="button" data-go="dessert" data-copy="wheelNext"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dessert" class="scene dessert" aria-labelledby="dessert-heading">
+        <div class="scene-body">
+          <p class="eyebrow" data-copy="wheelLabel"></p>
+          <h2 id="dessert-heading" tabindex="-1"></h2>
+          <button class="wheel-frame" id="wheel-trigger" type="button">
+            <span class="pointer" aria-hidden="true"></span>
+            <svg id="wheel" viewBox="0 0 320 320" aria-hidden="true"></svg>
+            <span class="wheel-hub" aria-hidden="true">✦</span>
+          </button>
+          <ul class="visually-hidden" id="wheel-options"></ul>
+          <button class="button primary" id="spin" type="button" data-copy="spin"></button>
+          <div id="wheel-outcome" role="status" aria-atomic="true">
+            <p class="result handwriting" id="result" hidden></p>
+            <p class="handwriting finality" id="finality" hidden data-copy="final"></p>
+          </div>
+          <button class="button outline" type="button" data-go="ending" data-copy="endingNext"></button>
+        </div>
+      </section>
+
+      <section id="ending" class="scene ending" aria-labelledby="ending-heading">
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <div class="scene-body">
+          <div class="love-note">
+            <svg class="note-heart" width="58" height="49" viewBox="0 0 60 52" fill="none" aria-hidden="true"><path d="M30 46S5 29 5 16C5 2 24 1 30 15 36 1 55 2 55 16c0 13-25 30-25 30Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/></svg>
+            <h2 id="ending-heading" tabindex="-1" class="eyebrow" data-copy="endingLabel"></h2>
+            <p id="ending-message" class="love-letter handwriting"></p>
+            <p class="handwriting signature" data-copy="signature"></p>
+          </div>
+          <button class="button primary" id="replay" type="button" data-copy="replay"></button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

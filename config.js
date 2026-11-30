@@ -1,0 +1,172 @@
+const CONFIG = {
+  defaultLanguage: "en",
+  languageLabels: { en: "English", "zh-Hant": "中文" },
+  toName: "Han",
+  fromName: "Rina",
+  medalText: "My Favorite Boy",
+  childhoodPhoto: "images/childhood.jpg",
+  childhoodYear: "'05",
+  childhoodStampSuffix: "07 16",
+  childhoodAlt: "{toName} smiling in a garden as a child",
+  quote: "Look at this cutie… guess who gets to date him now?",
+  nowPhotos: ["images/now-1.jpg", "images/now-2.jpg", "images/now-3.jpg"],
+  nowStamps: ["'26 03 28", "'26 07 12", "'26 11 21"],
+  nowAlts: ["{toName} laughing in a garden", "{toName} holding a mug in a café", "{toName} by the riverside"],
+  date: {
+    title: "Our Date",
+    dateTimeISO: "2026-12-24T18:00:00+08:00",
+    calendarDurationMinutes: 180,
+    meetLocation: "Tamsui MRT Station",
+    timeline: [
+      { time: "18:00", title: "Get ready", note: "I'll meet you at {meetLocation}, wear something warm" },
+      { time: "18:30", title: "Dinner", note: "Your favorite place, my treat" },
+      { time: "20:00", title: "Night walk", note: "Tamsui riverside + photos" }
+    ],
+    location: "Tamsui Old Street",
+    mapLink: "https://maps.google.com/?q=Tamsui+Old+Street",
+    dressCode: "Cozy & cute"
+  },
+  wheel: {
+    title: "Spin for dessert",
+    options: ["Ice cream", "Cheesecake", "Bubble tea", "Waffles", "Crepes", "Churros"],
+    emojis: ["🍦", "🍰", "🧋", "🧇", "🥞", "✨"],
+    messages: {
+      "Ice cream": "Ice cream date? Save me a spoon!",
+      Cheesecake: "Cheesecake! Meet me at the first bite.",
+      "Bubble tea": "yeayyyy, let's bubble tea",
+      Waffles: "Waffles! I call dibs on the crispy corner.",
+      Crepes: "Crêpes for two, please!",
+      Churros: "alright churros it is!"
+    }
+  },
+  endingMessage: "{toName}, I wish I could tell the little boy in that photo how happy he’d make me one day. You make even an ordinary evening feel like something I want to remember. I can’t wait to walk beside you, steal a bite of your dessert, and come home with one more little memory of us. 💚",
+  music: "",
+  share: {
+    title: "A little invitation for {toName}",
+    description: "A few favorite photos, a little surprise, and a date with {fromName}.",
+    image: "images/og.jpg",
+    imageAlt: "A childhood photo framed in cream on a dark green background",
+    url: "https://blaiirytale.github.io/date-invitation/"
+  },
+  copy: {
+    language: "en",
+    masthead: "A LETTER FOR YOU",
+    coverTitle: "A little invitation",
+    coverRecipient: "for {toName}.",
+    exhibit: "exhibit A:",
+    coverNext: "Tap to see who he grew into →",
+    nowTitle: "Then to now",
+    nowCaption: "and now he's mine.",
+    nowNext: "Okay, here's the plan →",
+    scheduleLabel: "THE ITINERARY",
+    routeReplay: "Replay the route",
+    countdownLabel: "COUNTDOWN",
+    countdownUnits: ["Days", "Hours", "Minutes", "Seconds"],
+    dateArrived: "Today's the day 💚",
+    dateUnavailable: "Date to be announced",
+    location: "MEET ME AT",
+    maps: "Open in Maps",
+    dressCode: "Dress code",
+    calendar: "Add to calendar",
+    calendarFilename: "our-date.ics",
+    wheelNext: "Pick our dessert →",
+    wheelLabel: "ONE LAST DETAIL",
+    spin: "Spin",
+    spinning: "Spinning…",
+    respin: "One more spin",
+    result: "Ooh, let's get {dessert}!",
+    final: "See you for dessert 💚",
+    endingNext: "Open the last note →",
+    endingLabel: "A LITTLE LOVE NOTE",
+    signature: "Love, {fromName}",
+    replay: "Replay",
+    progress: "Invitation sections",
+    progressLabels: ["Cover", "Then to now", "Date details", "Dessert wheel", "Ending"],
+    medalAction: "{medalText}. Tap to spin the medal.",
+    missingPhoto: "Photo unavailable",
+    musicPlay: "Play music",
+    musicPause: "Pause music",
+    musicUnavailable: "Music unavailable",
+    languageSwitch: "Change language / 切換語言"
+  },
+  translations: {
+    "zh-Hant": {
+      medalText: "最喜歡的男孩",
+      childhoodAlt: "小時候的 {toName} 在花園裡笑著",
+      quote: "你看這個小可愛⋯⋯猜猜現在是誰可以跟他約會？",
+      nowAlts: ["{toName} 在花園裡笑得很開心", "{toName} 在咖啡館拿著馬克杯", "站在河邊的 {toName}"],
+      date: {
+        title: "我們的約會",
+        meetLocation: "淡水捷運站",
+        timeline: [
+          { title: "準備出門", note: "我們在{meetLocation}見，記得穿暖一點喔" },
+          { title: "吃晚餐", note: "去你最愛的那家，今天我請客" },
+          { title: "晚餐後散步", note: "去淡水河邊走走，順便拍幾張照片" }
+        ],
+        location: "淡水老街",
+        dressCode: "舒服又可愛"
+      },
+      wheel: {
+        title: "轉個甜點吧",
+        labels: {
+          "Ice cream": "冰淇淋", Cheesecake: "起司蛋糕", "Bubble tea": "珍珠奶茶",
+          Waffles: "鬆餅", Crepes: "可麗餅", Churros: "吉拿棒"
+        },
+        messages: {
+          "Ice cream": "吃冰淇淋吧！記得留一支湯匙給我",
+          Cheesecake: "起司蛋糕耶！第一口一起吃",
+          "Bubble tea": "耶～～一起去喝珍奶吧！",
+          Waffles: "鬆餅！最脆的那一角我要了",
+          Crepes: "老闆，來份雙人可麗餅！",
+          Churros: "好耶，那就吃吉拿棒吧！"
+        }
+      },
+      endingMessage: "{toName}，好想跟照片裡那個小男孩說，長大後的他會讓我有多開心。只要有你在，連平凡的夜晚，我都想好好記住。好期待和你肩並肩散步，偷吃一口你的甜點，再帶著一個只屬於我們的小回憶回家。💚",
+      share: {
+        title: "給 {toName} 的小小邀請",
+        description: "幾張我喜歡的照片、一個小驚喜，還有一場跟 {fromName} 的約會。",
+        imageAlt: "深綠底上用奶油色相框裝裱的童年照片"
+      },
+      copy: {
+        language: "zh-Hant",
+        masthead: "給你的一封信",
+        coverTitle: "一封小小的邀請",
+        coverRecipient: "給 {toName}",
+        exhibit: "先給你看這張：",
+        coverNext: "看看他長大後的樣子 →",
+        nowTitle: "從小時候到現在",
+        nowCaption: "現在輪到我牽他的手啦。",
+        nowNext: "來看看約會計畫 →",
+        scheduleLabel: "約會行程",
+        routeReplay: "重播行程",
+        countdownLabel: "距離見面還有",
+        countdownUnits: ["天", "時", "分", "秒"],
+        dateArrived: "就是今天啦 💚",
+        dateUnavailable: "約會時間待定",
+        location: "見面地點",
+        maps: "開啟地圖",
+        dressCode: "穿搭",
+        calendar: "加入行事曆",
+        calendarFilename: "我們的約會.ics",
+        wheelNext: "來選甜點吧 →",
+        wheelLabel: "還差一件小事",
+        spin: "轉一下",
+        spinning: "轉呀轉…",
+        respin: "再轉一次",
+        result: "那就一起吃{dessert}吧！",
+        final: "甜點時間見 💚",
+        endingNext: "打開最後一封信 →",
+        endingLabel: "一張情書小紙條",
+        signature: "愛你的 {fromName}",
+        replay: "再看一次",
+        progress: "邀請函章節",
+        progressLabels: ["封面", "從小時候到現在", "約會行程", "甜點轉盤", "最後一封信"],
+        medalAction: "{medalText}。點一下讓獎章轉圈。",
+        missingPhoto: "照片暫時無法顯示",
+        musicPlay: "播放音樂",
+        musicPause: "暫停音樂",
+        musicUnavailable: "音樂暫時無法播放"
+      }
+    }
+  }
+};
