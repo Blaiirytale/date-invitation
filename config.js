@@ -11,7 +11,7 @@ const CONFIG = {
   quote: "Look at this cutie… guess who gets to date him now?",
   nowPhotos: ["images/now-1.jpg", "images/now-2.jpg", "images/now-3.jpg"],
   nowStamp: "'26 11 21",
-  nowAlts: ["A recent photo of {toName}", "A recent photo of {toName}", "A recent photo of {toName}"],
+  nowAlts: Array(3).fill("A goofy face-swap photo of two people hugging under string lights"),
   date: {
     title: "Our Date",
     dateTimeISO: "2026-12-24T18:00:00+08:00",
@@ -45,8 +45,8 @@ const CONFIG = {
   share: {
     title: "A little invitation for {toName}",
     description: "A few favorite photos, a little surprise, and a date with {fromName}.",
-    image: "images/og.jpg",
-    imageAlt: "A taped childhood photo on a crayon invitation with blue and yellow stripes",
+    image: "images/now-1.jpg",
+    imageAlt: "A goofy face-swap photo of two people hugging under string lights",
     url: "https://blaiirytale.github.io/date-invitation/"
   },
   copy: {
@@ -100,7 +100,7 @@ const CONFIG = {
       medalText: "最喜歡的男孩",
       childhoodAlt: "{toName} 小時候的照片",
       quote: "你看這個小可愛⋯⋯猜猜現在是誰可以跟他約會？",
-      nowAlts: ["{toName} 的近照", "{toName} 的近照", "{toName} 的近照"],
+      nowAlts: Array(3).fill("兩個人在串燈下擁抱的搞笑換臉照"),
       date: {
         title: "我們的約會",
         meetLocation: "淡水捷運站",
@@ -132,7 +132,7 @@ const CONFIG = {
       share: {
         title: "給 {toName} 的小小邀請",
         description: "幾張我喜歡的照片、一個小驚喜，還有一場跟 {fromName} 的約會。",
-        imageAlt: "藍黃條紋蠟筆邀請卡上貼著一張童年照片"
+        imageAlt: "兩個人在串燈下擁抱的搞笑換臉照"
       },
       copy: {
         language: "zh-Hant",

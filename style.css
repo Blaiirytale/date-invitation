@@ -205,6 +205,7 @@ h2 { font-size: clamp(2.17rem, 9.3vw, 3.15rem); letter-spacing: -.045em; }
 }
 .collage { position: relative; margin: 22px auto 14px; }
 .film-strip { display: grid; width: min(68%, 222px); margin: auto; gap: 11px; }
+.film-strip .photo { aspect-ratio: 4 / 3; }
 .film-strip .print { transform: translateX(var(--offset)) rotate(var(--tilt)); }
 .film-strip .print:nth-child(2) { box-shadow: 4px 4px 0 var(--blue); }
 .film-strip .print:nth-child(2)::after { background: var(--flecks), var(--pink); rotate: 11deg; left: 62%; }
