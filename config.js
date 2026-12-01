@@ -1,17 +1,17 @@
 const CONFIG = {
   defaultLanguage: "en",
   languageLabels: { en: "English", "zh-Hant": "中文" },
-  toName: "Han",
+  toName: "CODY",
   fromName: "Rina",
   medalText: "My Favorite Boy",
   childhoodPhoto: "images/childhood.jpg",
   childhoodYear: "'05",
   childhoodStampSuffix: "07 16",
-  childhoodAlt: "{toName} smiling in a garden as a child",
+  childhoodAlt: "A childhood photo of {toName}",
   quote: "Look at this cutie… guess who gets to date him now?",
   nowPhotos: ["images/now-1.jpg", "images/now-2.jpg", "images/now-3.jpg"],
   nowStamp: "'26 11 21",
-  nowAlts: ["{toName} laughing in a garden", "{toName} holding a mug in a café", "{toName} by the riverside"],
+  nowAlts: ["A recent photo of {toName}", "A recent photo of {toName}", "A recent photo of {toName}"],
   date: {
     title: "Our Date",
     dateTimeISO: "2026-12-24T18:00:00+08:00",
@@ -98,9 +98,9 @@ const CONFIG = {
   translations: {
     "zh-Hant": {
       medalText: "最喜歡的男孩",
-      childhoodAlt: "小時候的 {toName} 在花園裡笑著",
+      childhoodAlt: "{toName} 小時候的照片",
       quote: "你看這個小可愛⋯⋯猜猜現在是誰可以跟他約會？",
-      nowAlts: ["{toName} 在花園裡笑得很開心", "{toName} 在咖啡館拿著馬克杯", "站在河邊的 {toName}"],
+      nowAlts: ["{toName} 的近照", "{toName} 的近照", "{toName} 的近照"],
       date: {
         title: "我們的約會",
         meetLocation: "淡水捷運站",

@@ -109,7 +109,8 @@ function applyCopy() {
   const details = shareDetails(share.url || document.URL);
   document.title = details["og:title"];
   Object.entries(details).forEach(([property, value]) => {
-    document.querySelector(`meta[property="${property}"]`).content = value;
+    const tag = document.querySelector(`meta[property="${property}"]`);
+    if (tag) tag.content = value;
   });
   $("progress").setAttribute("aria-label", copy.progress);
   $("progress").querySelectorAll(".dot").forEach((dot, index) => {
