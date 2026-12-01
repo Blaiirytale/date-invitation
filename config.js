@@ -2,7 +2,7 @@ const CONFIG = {
   defaultLanguage: "en",
   languageLabels: { en: "English", "zh-Hant": "中文" },
   toName: "CODY",
-  fromName: "Rina",
+  fromName: "Kirk",
   medalText: "My Favorite Boy",
   childhoodPhoto: "images/childhood.jpg",
   childhoodYear: "'05",
