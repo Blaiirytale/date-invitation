@@ -313,14 +313,44 @@ h2 { font-size: clamp(2.17rem, 9.3vw, 3.15rem); letter-spacing: -.045em; }
 }
 .result::before { width: 43px; height: 13px; top: -8px; left: auto; right: 10%; rotate: 10deg; }
 .finality { font-size: 1.33rem; margin-top: 7px; }
-.love-note { position: relative; margin: 0 auto 19px; padding: 10px 13px 14px; }
+.love-note { position: relative; margin: 0 auto 19px; padding: 6px 0 9px; }
 .love-note .eyebrow { margin: 0 0 12px; }
-.love-letter {
-  margin: 0 auto; text-align: center; font: 900 clamp(.98rem, 4.6vw, 1.32rem)/1.52 var(--block);
-  letter-spacing: -.026em; -webkit-text-stroke-width: .54px; text-wrap: pretty; overflow-wrap: anywhere;
+.notes-card {
+  --note-gold: #d4a72c;
+  position: relative; z-index: 2; width: 100%; max-width: 360px; margin: 0 auto;
+  padding: 12px 20px 22px; transform: rotate(-1deg); border: 1px solid #e9e5dd; border-radius: 28px;
+  background: #fff; color: #191919; box-shadow: 0 9px 22px #3c2d1c1b, 0 2px 5px #3c2d1c12;
+  -webkit-tap-highlight-color: transparent;
+  text-align: left; font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Noto Sans TC", "PingFang TC", sans-serif;
 }
-.love-letter::before { transform: translate(1.3px, 1.2px); -webkit-text-stroke-width: .55px; }
-.signature { font-size: 1.6rem; margin-top: 13px; rotate: -5deg; }
+.ending.is-active .notes-card { animation: note-rise .49s cubic-bezier(.2,.75,.32,1) both; }
+@keyframes note-rise { from { opacity: 0; transform: translateY(22px) rotate(-1deg); } }
+.notes-bar {
+  display: flex; align-items: center; gap: 9px; min-height: 41px;
+  border-bottom: 1px solid #f1ece0; color: var(--note-gold); font-size: .93rem; font-weight: 650;
+}
+.notes-back { display: inline-flex; align-items: center; gap: 3px; margin-inline-end: auto; }
+.notes-more { display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid currentColor; border-radius: 50%; line-height: 1; }
+.notes-done { min-height: 41px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; }
+.note-date { display: block; margin: 11px 0 12px; text-align: center; color: #767676; font-size: .77rem; line-height: 1.3; }
+.note-title { margin: 0 0 6px; font-size: 1.45rem; font-weight: 750; line-height: 1.18; overflow-wrap: anywhere; }
+.note-lines { display: grid; overflow-wrap: anywhere; }
+.note-content { grid-area: 1 / 1; min-width: 0; }
+.note-content p { white-space: pre-wrap; }
+.note-signature { margin-top: .88em; }
+.note-typed { display: none; pointer-events: none; }
+.notes-card.is-typing { cursor: pointer; }
+.notes-card.is-typing .note-content:not(.note-typed) { opacity: 0; user-select: none; }
+.notes-card.is-typing .note-typed { display: block; }
+.note-typed .has-cursor::after {
+  content: ""; position: absolute; width: 2px; height: 1em; margin: .22em 0 0 1px;
+  background: var(--note-gold); animation: note-cursor .85s step-end infinite;
+}
+@keyframes note-cursor { 50% { opacity: 0; } }
+.note-skip:focus-visible {
+  z-index: 1; right: 12px; bottom: 10px; width: auto; height: auto; padding: .25rem .5rem;
+  clip-path: none; border-radius: 5px; background: #fff; color: #191919;
+}
 .toast {
   position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 232px); height: 130px;
   margin: 0 auto 0; border: 0; padding: 0 12px; background: none;
@@ -354,7 +384,6 @@ html:lang(zh-Hant) {
 :lang(zh-Hant) .eyebrow { font-size: .9rem; line-height: 1.2; }
 :lang(zh-Hant) .quote { font-size: clamp(1.18rem, 5.1vw, 1.57rem); line-height: 1.32; }
 :lang(zh-Hant) #medal-text { line-height: 1.17; }
-:lang(zh-Hant) .love-letter { font-size: clamp(1.13rem, 5vw, 1.39rem); line-height: 1.55; }
 @media (max-height: 760px) {
   .scene { padding-top: 23px; padding-bottom: 40px; }
   .cover-art { width: min(96%, 272px); padding-top: 29px; padding-bottom: 13px; }
@@ -363,7 +392,10 @@ html:lang(zh-Hant) {
   .cover h1 { font-size: clamp(2.18rem, 9.3vw, 3rem); }
   .film-strip { width: min(65%, 190px); }
   .wheel-frame { width: min(88%, 244px); }
-  .toast { height: 105px; }
+  .ending { padding: 18px clamp(14px, 4.2vw, 24px) max(30px, env(safe-area-inset-bottom)); }
+  .ending .love-note { margin-bottom: 14px; padding-block: 2px 5px; }
+  .ending .toast { height: 86px; }
+  .notes-card { padding: 8px 16px 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

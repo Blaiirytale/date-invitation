@@ -125,7 +125,7 @@ function applyCopy() {
   paintText($("dress-code"), date.dressCode);
   $("maps").href = date.mapLink;
   paintText($("dessert-heading"), translation.wheel?.title ?? CONFIG.wheel.title);
-  paintText($("ending-message"), fill(translation.endingMessage ?? CONFIG.endingMessage));
+  loveNote.refresh();
   $("toast").setAttribute("aria-label", copy.toast);
   updatePosterMarks();
 
@@ -213,9 +213,7 @@ function typeQuote() {
     output.textContent = quote;
     return;
   }
-  const characters = typeof Intl.Segmenter === "function"
-    ? Array.from(new Intl.Segmenter(language).segment(quote), part => part.segment)
-    : Array.from(quote);
+  const characters = splitText(quote);
   output.textContent = "";
   let index = 0;
   const step = () => {
@@ -223,6 +221,111 @@ function typeQuote() {
     if (index < characters.length) typingTimer = setTimeout(step, Math.min(34, 3500 / characters.length));
   };
   typingTimer = setTimeout(step, 160);
+}
+
+function splitText(text) {
+  return typeof Intl.Segmenter === "function"
+    ? Array.from(new Intl.Segmenter(language).segment(text), part => part.segment)
+    : Array.from(text);
+}
+
+function invitationWallTime(start) {
+  const wallTime = new Date(date.dateTimeISO.slice(0, 19) + "Z");
+  return Number.isFinite(wallTime.getTime()) ? wallTime : start;
+}
+
+function setupLoveNote() {
+  const card = $("notes-card");
+  const body = $("ending-message");
+  const signature = $("note-signature");
+  const stamp = $("note-date");
+  const skip = $("note-skip");
+  const done = $("note-done");
+  const targets = [$("note-typed-body"), $("note-typed-signature")];
+  let timer;
+  let bounce;
+
+  function finish() {
+    clearTimeout(timer);
+    card.classList.remove("is-typing");
+    skip.hidden = true;
+  }
+
+  function refresh() {
+    finish();
+    const title = translation.noteTitle ?? CONFIG.noteTitle ?? "{toName}";
+    $("note-title").textContent = paperCopy(fill(title));
+    body.textContent = paperCopy(fill(translation.endingMessage ?? CONFIG.endingMessage));
+    const start = new Date(date.dateTimeISO);
+    stamp.hidden = !Number.isFinite(start.getTime());
+    if (stamp.hidden) return;
+    stamp.dateTime = date.dateTimeISO;
+    const wallTime = invitationWallTime(start);
+    const timeFormat = { timeStyle: "short", hourCycle: "h23", timeZone: "UTC" };
+    if (language === "zh-Hant") {
+      const day = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(wallTime);
+      const time = new Intl.DateTimeFormat(language, timeFormat).format(wallTime);
+      stamp.textContent = `${day} ${time}`;
+    } else {
+      stamp.textContent = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+        ...timeFormat, dateStyle: "long"
+      }).format(wallTime);
+    }
+  }
+
+  function play() {
+    finish();
+    if (reducedMotion.matches) return;
+    const lines = [body, signature].map((source, index) => ({
+      target: targets[index], characters: splitText(source.textContent)
+    })).filter(({ characters }) => characters.length);
+    if (!lines.length) return;
+    targets.forEach(target => {
+      target.textContent = "";
+      target.classList.remove("has-cursor");
+    });
+    card.classList.add("is-typing");
+    skip.hidden = false;
+    lines[0].target.classList.add("has-cursor");
+    let line = 0;
+    let index = 0;
+
+    function typeNext() {
+      const { target, characters } = lines[line];
+      const character = characters[index++];
+      target.textContent += character;
+      if (index === characters.length) {
+        target.classList.remove("has-cursor");
+        if (++line === lines.length) {
+          finish();
+          return;
+        }
+        index = 0;
+        lines[line].target.classList.add("has-cursor");
+        timer = setTimeout(typeNext, 260);
+        return;
+      }
+      const pause = /[.!?。！？]/u.test(character) ? 155 : /[,，、]/u.test(character) ? 85 : 0;
+      timer = setTimeout(typeNext, 12 + Math.random() * 22 + pause);
+    }
+    timer = setTimeout(typeNext, 170);
+  }
+
+  card.addEventListener("click", finish);
+  done.addEventListener("click", () => {
+    if (reducedMotion.matches) return;
+    bounce?.cancel();
+    bounce = done.animate?.([
+      { transform: "scale(1)" }, { transform: "scale(.89)" },
+      { transform: "translateY(-2px) scale(1.06)" }, { transform: "scale(1)" }
+    ], { duration: 280, easing: "ease-out" });
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (!reducedMotion.matches) return;
+    bounce?.cancel();
+    finish();
+  });
+  return { refresh, play, finish };
 }
 
 $("medal").addEventListener("click", () => {
@@ -280,13 +383,17 @@ function setupNavigation() {
     let index = scenes.findIndex(section => marker < section.offsetTop + section.offsetHeight);
     if (index < 0) index = scenes.length - 1;
     if (active === index) return;
+    if (scenes[active]?.id === "ending") loveNote.finish();
     scenes[active]?.classList.remove("is-active");
     dots[active]?.removeAttribute("aria-current");
     active = index;
     scenes[index].classList.add("is-active");
     dots[index].setAttribute("aria-current", "step");
     if (scenes[index].id === "cover") typeQuote();
-    if (scenes[index].id === "ending") dropHearts();
+    if (scenes[index].id === "ending") {
+      dropHearts();
+      loveNote.play();
+    }
   }
   function scheduleProgress() {
     cancelAnimationFrame(frame);
@@ -390,12 +497,10 @@ function setupDate() {
     $("route-replay").title = copy.routeReplay;
     redrawRoute();
     if (!valid) return;
-    const wallTime = new Date(date.dateTimeISO.slice(0, 19) + "Z");
     const offset = date.dateTimeISO.match(/([+-]\d{2}:\d{2}|Z)$/i)?.[1];
-    const printed = Number.isFinite(wallTime.getTime()) ? wallTime : start;
     const readable = new Intl.DateTimeFormat(language, {
       dateStyle: "medium", timeStyle: "short", timeZone: "UTC"
-    }).format(printed);
+    }).format(invitationWallTime(start));
     stamp.textContent = offset && offset.toUpperCase() !== "Z" ? `${readable} · UTC${offset}` : readable;
   };
 }
@@ -840,6 +945,7 @@ selectLanguage(CONFIG.defaultLanguage ?? "en");
 setupPaperDetails();
 setupPhotos();
 const refreshDateCopy = setupDate();
+const loveNote = setupLoveNote();
 setupWheel();
 applyCopy();
 setupNavigation();

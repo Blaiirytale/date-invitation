@@ -242,8 +242,29 @@
               <svg class="doodle toast-stars" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-sparkle"/></svg>
             </button>
             <h2 id="ending-heading" tabindex="-1" class="eyebrow" data-copy="endingLabel"></h2>
-            <p id="ending-message" class="love-letter crayon-heading"></p>
-            <p class="handwriting signature" data-copy="signature"></p>
+            <article class="notes-card" id="notes-card" aria-labelledby="note-title">
+              <div class="notes-bar">
+                <span class="notes-back" aria-hidden="true">
+                  <svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="m8.5 2-5.3 5.5L8.5 13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-copy="noteBack"></span>
+                </span>
+                <span class="notes-more" aria-hidden="true">⋯</span>
+                <button class="notes-done" id="note-done" type="button" data-copy="noteDone"></button>
+              </div>
+              <time class="note-date" id="note-date"></time>
+              <h3 class="note-title" id="note-title"></h3>
+              <div class="note-lines">
+                <div class="note-content">
+                  <p id="ending-message"></p>
+                  <p class="note-signature" id="note-signature" data-copy="signature"></p>
+                </div>
+                <div class="note-content note-typed" aria-hidden="true">
+                  <p id="note-typed-body"></p>
+                  <p class="note-signature" id="note-typed-signature"></p>
+                </div>
+              </div>
+              <button class="note-skip visually-hidden" id="note-skip" type="button" data-copy="noteSkip" hidden></button>
+            </article>
           </div>
           <button class="button primary" id="replay" type="button" data-copy="replay"></button>
         </div>

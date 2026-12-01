@@ -39,6 +39,7 @@ const CONFIG = {
       Churros: "alright churros it is!"
     }
   },
+  noteTitle: "For {toName}",
   endingMessage: "{toName}, I wish I could tell the little boy in that photo how happy he’d make me one day. You make even an ordinary evening feel like something I want to remember. I can’t wait to walk beside you, steal a bite of your dessert, and come home with one more little memory of us. 💚",
   music: "",
   share: {
@@ -81,6 +82,9 @@ const CONFIG = {
     endingLabel: "A LITTLE LOVE NOTE",
     toast: "Clink the glasses",
     signature: "Love, {fromName}",
+    noteBack: "Notes",
+    noteDone: "Done",
+    noteSkip: "Skip typing",
     replay: "Replay",
     progress: "Invitation sections",
     progressLabels: ["Cover", "Then to now", "Date details", "Dessert wheel", "Ending"],
@@ -123,6 +127,7 @@ const CONFIG = {
           Churros: "好耶，那就吃吉拿棒吧！"
         }
       },
+      noteTitle: "給 {toName}",
       endingMessage: "{toName}，好想跟照片裡那個小男孩說，長大後的他會讓我有多開心。只要有你在，連平凡的夜晚，我都想好好記住。好期待和你肩並肩散步，偷吃一口你的甜點，再帶著一個只屬於我們的小回憶回家。💚",
       share: {
         title: "給 {toName} 的小小邀請",
@@ -162,6 +167,9 @@ const CONFIG = {
         endingLabel: "一張情書小紙條",
         toast: "乾杯",
         signature: "愛你的 {fromName}",
+        noteBack: "備忘錄",
+        noteDone: "完成",
+        noteSkip: "跳過打字動畫",
         replay: "再看一次",
         progress: "邀請函章節",
         progressLabels: ["封面", "從小時候到現在", "約會行程", "甜點轉盤", "最後一封信"],

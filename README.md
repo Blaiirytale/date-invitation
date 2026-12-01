@@ -11,3 +11,5 @@ A five-section invitation built with HTML, CSS, and vanilla JavaScript. Each cus
 The sample photos are fictional, generated with the built-in image tool from a four-frame analogue photo brief featuring a smiling Taiwanese boy in a garden and the same character as an adult in a garden, café, and riverside setting.
 
 The header switches between English and Traditional Chinese. Set `defaultLanguage` to `en` or `zh-Hant` and edit the Chinese copy under `translations["zh-Hant"]`. Translated dessert labels and messages use the English option as their key. Translated timeline entries follow the order of the English itinerary and share its times. Set `date.meetLocation` to the first stop’s meeting point. The `{meetLocation}` placeholder in timeline notes uses this value, or the localized `translations["zh-Hant"].date.meetLocation` when supplied. Select the language you want for social previews before running `sharePreviewTags()`.
+
+The ending card uses `noteTitle`, `endingMessage`, and `copy.signature`. Its timestamp comes from `date.dateTimeISO`, and the title can use `{toName}` to insert the recipient’s name.
