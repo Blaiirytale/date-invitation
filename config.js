@@ -4,12 +4,12 @@ const CONFIG = {
   toName: "CODY",
   fromName: "Kirk",
   medalText: "My Favorite Boy",
-  childhoodPhoto: "images/childhood.jpg",
+  childhoodPhoto: "images/childhood.jpg?v=2",
   childhoodYear: "'05",
   childhoodStampSuffix: "07 16",
   childhoodAlt: "A childhood photo of {toName}",
   quote: "Look at this cutie… guess who gets to date him now?",
-  nowPhotos: ["images/now-1.jpg", "images/now-2.jpg", "images/now-3.jpg"],
+  nowPhotos: ["images/now-1.jpg?v=2", "images/now-2.jpg?v=2", "images/now-3.jpg?v=2"],
   nowStamp: "'26 11 21",
   nowAlts: Array(3).fill("A goofy face-swap photo of two people hugging under string lights"),
   date: {
@@ -45,7 +45,7 @@ const CONFIG = {
   share: {
     title: "A little invitation for {toName}",
     description: "A few favorite photos, a little surprise, and a date with {fromName}.",
-    image: "images/now-1.jpg",
+    image: "images/now-1.jpg?v=2",
     imageAlt: "A goofy face-swap photo of two people hugging under string lights",
     url: "https://blaiirytale.github.io/date-invitation/"
   },
